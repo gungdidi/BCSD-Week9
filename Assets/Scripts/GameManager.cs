@@ -24,6 +24,39 @@ public class GameManager : MonoBehaviour
     public GameObject resultPanel;
     public TMP_Text resultText;
 
+    public Image dishImage;
+    public TMP_Text dishNameText;
+
+    public Sprite saladSprite;
+    public Sprite failedSprite;
+
+    void ShowDish(string grade)
+    {
+        dishImage.sprite = saladSprite;
+        dishImage.color = Color.white;
+
+        switch (grade)
+        {
+            case "S":
+                dishNameText.text = "Perfect Salad";
+                break;
+
+            case "A":
+                dishNameText.text = "Delicious Salad";
+                break;
+
+            case "B":
+                dishNameText.text = "Messy Salad";
+                dishImage.color = new Color(0.8f, 0.8f, 0.6f);
+                break;
+
+            default:
+                dishNameText.text = "Failed Dish";
+                dishImage.sprite = failedSprite;
+                break;
+        }
+    }
+
     public bool IsGameOver { get; private set; }
 
     void Start()
@@ -135,6 +168,7 @@ public class GameManager : MonoBehaviour
             + "\nSCORE: " + score
             + "\nACCURACY: " + (accuracy * 100).ToString("F0") + "%";
 
+        ShowDish(grade);
         resultPanel.SetActive(true);
         Time.timeScale = 0f;
     }

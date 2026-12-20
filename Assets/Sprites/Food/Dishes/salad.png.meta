@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b94e1248b15e74545bcc0601a1ab0af2
+guid: ef7e01839ec78db4fa37c55850b35974
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5958804951127212771
-    second: tea_0
+      213: 126794849063114206
+    second: salad_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tea_0
+      name: salad_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 16
-        height: 15
+        height: 14
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3e2c6cd288de1b250800000000000000
-      internalID: 5958804951127212771
+      spriteID: ed591c15e3772c100800000000000000
+      internalID: 126794849063114206
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tea_0: 5958804951127212771
+      salad_0: 126794849063114206
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
