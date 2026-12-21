@@ -38,6 +38,15 @@ public class GameManager : MonoBehaviour
     public AudioClip damageSound;
     public AudioSource bgmSource;
 
+    [Header("Difficulty")]
+    public float maxSpeedMultiplier = 1.8f;
+
+    public static float SpeedMultiplier { get; private set; } = 1f;
+
+    void Awake()
+    {
+        SpeedMultiplier = 1f;
+    }
     public void Whiff()
     {
         if (IsGameOver) return;
@@ -95,6 +104,16 @@ public class GameManager : MonoBehaviour
 
         remainingTime -= Time.deltaTime;
         remainingTime = Mathf.Max(0, remainingTime);
+
+        // 게임 진행률에 따라 속도 증가
+        float progress =
+            1f - remainingTime / Mathf.Max(0.01f, stageDuration);
+
+        SpeedMultiplier = Mathf.Lerp(
+            1f,
+            maxSpeedMultiplier,
+            Mathf.Clamp01(progress)
+        );
 
         UpdateTimer();
 

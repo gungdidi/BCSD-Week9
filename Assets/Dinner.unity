@@ -606,7 +606,12 @@ MonoBehaviour:
   - {fileID: -5414464348073657558, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
   - {fileID: -5491247972971642877, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
   - {fileID: -1165233014947140094, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
+  - {fileID: 8987268866857366498, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
+  - {fileID: 8290127367884409436, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
   spawnInterval: 2
+  bananaSprite: {fileID: 8290127367884409436, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
+  bananaCount: 5
+  bananaInterval: 0.3
 --- !u!4 &396342882
 Transform:
   m_ObjectHideFlags: 0
@@ -757,6 +762,11 @@ MonoBehaviour:
   goodRange: 0.65
   slashPrefab: {fileID: 6674007407857593021, guid: 9bb4480688e803b4b8f7c98c6f31520a, type: 3}
   hitFeedback: {fileID: 519420033}
+  doubleHitSprite: {fileID: 8987268866857366498, guid: 3098685fbf010984bbf3d827117cfd8b, type: 3}
+  bounceDistance: 2
+  bounceOutTime: 0.15
+  bounceReturnSpeed: 3
+  bounceHeight: 0.3
 --- !u!1 &438674817
 GameObject:
   m_ObjectHideFlags: 0
@@ -1825,7 +1835,7 @@ MonoBehaviour:
   score: 0
   combo: 0
   health: 5
-  stageDuration: 300
+  stageDuration: 150
   scoreText: {fileID: 1720688085}
   comboText: {fileID: 371864903}
   healthText: {fileID: 846485018}
@@ -1844,6 +1854,7 @@ MonoBehaviour:
   missSound: {fileID: 8300000, guid: 68c54651a86684a49b245906a68ffc78, type: 3}
   damageSound: {fileID: 8300000, guid: d1bb9d53eed63834a94bdc6f82025a7c, type: 3}
   bgmSource: {fileID: 438674818}
+  maxSpeedMultiplier: 3
 --- !u!4 &808532719
 Transform:
   m_ObjectHideFlags: 0

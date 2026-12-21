@@ -18,8 +18,11 @@ public class BackgroundLoop : MonoBehaviour
     void Update()
     {
         offset = Mathf.Repeat(
-            offset + speed * Time.deltaTime, width
-        );
+    offset + speed
+    * GameManager.SpeedMultiplier
+    * Time.deltaTime,
+    width
+);
 
         transform.position = new Vector3(
             startX - offset,

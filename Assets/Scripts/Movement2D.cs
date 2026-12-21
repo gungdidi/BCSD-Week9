@@ -12,7 +12,11 @@ public class Movement2D : MonoBehaviour
 
     private void Update()
     {
-        transform.position += moveDirection * moveSpeed * Time.deltaTime;
+        transform.position +=
+            moveDirection
+            * moveSpeed
+            * GameManager.SpeedMultiplier
+            * Time.deltaTime;
     }
 
     public void MoveTo(Vector3 direction)

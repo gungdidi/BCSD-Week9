@@ -7,31 +7,65 @@ public class FoodSpawner : MonoBehaviour
     public Sprite[] foodSprites;
     public float spawnInterval = 2f;
 
+    [Header("Banana Rush")]
+    public Sprite bananaSprite;
+    public int bananaCount = 4;
+    public float bananaInterval = 0.3f;
+
     IEnumerator Start()
     {
         while (true)
         {
-            SpawnFood();
-            yield return new WaitForSeconds(spawnInterval);
+            Sprite selectedSprite = null;
+
+            if (foodSprites.Length > 0)
+            {
+                int index = Random.Range(0, foodSprites.Length);
+                selectedSprite = foodSprites[index];
+            }
+
+            // 바나나가 선택되면 연속 생성
+            if (bananaSprite != null &&
+                selectedSprite == bananaSprite)
+            {
+                for (int i = 0; i < bananaCount; i++)
+                {
+                    SpawnFood(bananaSprite);
+
+                    if (i < bananaCount - 1)
+                    {
+                        yield return new WaitForSeconds(
+                            bananaInterval / GameManager.SpeedMultiplier
+                        );
+                    }
+                }
+            }
+
+            // 일반 식재료는 한 개만 생성
+            else
+            {
+                SpawnFood(selectedSprite);
+            }
+
+            yield return new WaitForSeconds(
+    spawnInterval / GameManager.SpeedMultiplier
+);
         }
     }
 
-    void SpawnFood()
+    void SpawnFood(Sprite sprite)
     {
         GameObject food = Instantiate(
-            foodPrefab, transform.position, Quaternion.identity
+            foodPrefab,
+            transform.position,
+            Quaternion.identity
         );
 
-        // 무작위 음식 이미지 선택
-        if (foodSprites.Length > 0)
+        if (sprite != null)
         {
-            int index = Random.Range(0, foodSprites.Length);
-
-            food.GetComponent<SpriteRenderer>().sprite =
-                foodSprites[index];
+            food.GetComponent<SpriteRenderer>().sprite = sprite;
         }
 
-        // 생성된 지 10초가 지난 음식 제거
         Destroy(food, 10f);
     }
 }
