@@ -30,6 +30,25 @@ public class GameManager : MonoBehaviour
     public Sprite saladSprite;
     public Sprite failedSprite;
 
+    [Header("Sound Effects")]
+    public AudioSource sfxSource;
+    public AudioClip perfectSound;
+    public AudioClip goodSound;
+    public AudioClip missSound;
+    public AudioClip damageSound;
+    public AudioSource bgmSource;
+
+    public void Whiff()
+    {
+        if (IsGameOver) return;
+
+        judgmentText.text = "MISS!";
+        judgmentText.color = Color.red;
+
+        sfxSource.PlayOneShot(missSound);
+        Debug.Log("Çê½ºÀ®: " + missSound.name);
+    }
+
     void ShowDish(string grade)
     {
         dishImage.sprite = saladSprite;
@@ -51,7 +70,7 @@ public class GameManager : MonoBehaviour
                 break;
 
             default:
-                dishNameText.text = "Failed Dish";
+                dishNameText.text = "eww;";
                 dishImage.sprite = failedSprite;
                 break;
         }
@@ -93,6 +112,7 @@ public class GameManager : MonoBehaviour
 
         judgmentText.text = "PERFECT!";
         judgmentText.color = Color.green;
+        sfxSource.PlayOneShot(perfectSound);
         UpdateUI();
     }
 
@@ -105,6 +125,7 @@ public class GameManager : MonoBehaviour
 
         judgmentText.text = "GOOD!";
         judgmentText.color = Color.yellow;
+        sfxSource.PlayOneShot(goodSound);
         UpdateUI();
     }
 
@@ -118,12 +139,14 @@ public class GameManager : MonoBehaviour
         combo = 0;
         health--;
 
-        judgmentText.text = "MISS!";
+        judgmentText.text = "DAMAGE!";
         judgmentText.color = Color.red;
+        sfxSource.PlayOneShot(damageSound);
         UpdateUI();
 
         if (health <= 0)
             EndGame(false);
+        Debug.Log("ÇÇ°Ý: " + damageSound.name);
     }
 
     void UpdateUI()
@@ -147,6 +170,8 @@ public class GameManager : MonoBehaviour
     void EndGame(bool clear)
     {
         IsGameOver = true;
+        if (bgmSource != null)
+            bgmSource.Stop();
 
         float accuracy = judgedFoods > 0
             ? (float)score / (judgedFoods * 100)

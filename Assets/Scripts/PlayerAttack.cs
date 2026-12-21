@@ -29,11 +29,15 @@ public class PlayerAttack : MonoBehaviour
             float distance =
                 food.transform.position.x - attackPoint.position.x;
 
-            // 음식을 놓쳤을 경우
+            // 식재료를 놓쳤을 경우에만 Miss
             if (distance < -goodRange)
             {
                 gameManager.Miss(true);
                 Destroy(food);
+
+                if (gameManager.IsGameOver)
+                    return;
+
                 continue;
             }
 
@@ -50,6 +54,7 @@ public class PlayerAttack : MonoBehaviour
         // 공격 입력이 없다면 종료
         if (!AttackPressed())
             return;
+
         GameObject slash = Instantiate(
             slashPrefab,
             attackPoint.position,
@@ -58,31 +63,38 @@ public class PlayerAttack : MonoBehaviour
 
         Destroy(slash, 0.4f);
 
-
-
-
-        // 타이밍 판정
+        // Perfect 판정
         if (target != null && minDistance <= perfectRange)
         {
             gameManager.Perfect();
+
             hitEffect.transform.position = target.transform.position;
             hitEffect.Play();
+
             target.GetComponent<FoodSlice>().Slice();
             Destroy(target);
+
             hitFeedback.PlayHit(true);
         }
+
+        // Good 판정
         else if (target != null && minDistance <= goodRange)
         {
             gameManager.Good();
+
             hitEffect.transform.position = target.transform.position;
             hitEffect.Play();
+
             target.GetComponent<FoodSlice>().Slice();
             Destroy(target);
+
             hitFeedback.PlayHit(false);
         }
+
+        // 헛스윙은 별도로 처리하지 않음
         else
         {
-            gameManager.Miss();
+            gameManager.Whiff();
         }
     }
 
