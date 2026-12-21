@@ -28,6 +28,8 @@ public class PlayerAttack : MonoBehaviour
     private bool firstPerfect;
     private bool secondReady;
 
+    public Animator playerAnimator;
+
     void LateUpdate()
     {
         if (gameManager.IsGameOver || Time.timeScale == 0f)
@@ -241,6 +243,11 @@ public class PlayerAttack : MonoBehaviour
 
     void SpawnSlash()
     {
+        // 요리사 공격 애니메이션 실행
+        if (playerAnimator != null)
+            playerAnimator.SetTrigger("Attack");
+
+        // 기존 베기 이펙트 생성
         GameObject slash = Instantiate(
             slashPrefab,
             attackPoint.position,
